@@ -52,6 +52,7 @@
 - Features: No-cache headers for real-time updates
 
 ## Recent Changes
+- 2025-11-19: แยกประวัติการเพิ่มเงินในหน้าค่าที่เป็น 3 กล่อง (จากบัญชีน้ำ, กุ้ง, เหตุอื่น/ไม่ระบุ)
 - 2025-11-18: Extracted files from HtmlTestFile.zip
 - 2025-11-18: Updated web server to use server.py with no-cache headers
 - 2025-11-18: Reorganized project structure

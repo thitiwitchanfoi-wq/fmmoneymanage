@@ -716,27 +716,82 @@
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
-                <h6 class="mb-0">📋 ประวัติการเพิ่มเงิน</h6>
+            <div class="row">
+              <div class="col-lg-4">
+                <div class="card mb-3 border-info">
+                  <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">💧 จากบัญชีน้ำ</h6>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-sm mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>วันที่</th>
+                            <th>จำนวนเงิน</th>
+                            <th class="text-end">จัดการ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rentHistoryWaterList">
+                          <tr>
+                            <td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="card-body p-0">
-                <div class="table-responsive">
-                  <table class="table table-hover mb-0">
-                    <thead class="table-light">
-                      <tr>
-                        <th>วันที่</th>
-                        <th>จำนวนเงิน</th>
-                        <th>หมายเหตุ</th>
-                        <th class="text-end">จัดการ</th>
-                      </tr>
-                    </thead>
-                    <tbody id="rentHistoryList">
-                      <tr>
-                        <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
-                      </tr>
-                    </tbody>
-                  </table>
+
+              <div class="col-lg-4">
+                <div class="card mb-3 border-warning">
+                  <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0">🦐 กุ้ง</h6>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-sm mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>วันที่</th>
+                            <th>จำนวนเงิน</th>
+                            <th class="text-end">จัดการ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rentHistoryShrimpList">
+                          <tr>
+                            <td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card mb-3 border-secondary">
+                  <div class="card-header bg-secondary text-white">
+                    <h6 class="mb-0">📋 เหตุอื่น / ไม่ระบุ</h6>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-sm mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>วันที่</th>
+                            <th>จำนวนเงิน</th>
+                            <th class="text-end">จัดการ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rentHistoryOtherList">
+                          <tr>
+                            <td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

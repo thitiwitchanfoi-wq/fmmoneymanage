@@ -2504,23 +2504,74 @@ function renderRentGoalPage() {
     progressBar.style.width = percent + '%';
   }
   
-  const historyList = getEl('rentHistoryList');
-  if (historyList) {
-    if (rentGoalData.history.length === 0) {
-      setHTML('rentHistoryList', '<tr><td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
+  const sortedHistory = [...rentGoalData.history].sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+  const waterHistory = sortedHistory.filter(entry => {
+    const note = (entry.note || '').toLowerCase();
+    return note.includes('น้ำ') || note.includes('water');
+  });
+  
+  const shrimpHistory = sortedHistory.filter(entry => {
+    const note = (entry.note || '').toLowerCase();
+    return note.includes('กุ้ง') || note.includes('shrimp');
+  });
+  
+  const otherHistory = sortedHistory.filter(entry => {
+    const note = (entry.note || '').toLowerCase();
+    return !note.includes('น้ำ') && !note.includes('water') && !note.includes('กุ้ง') && !note.includes('shrimp');
+  });
+  
+  const waterList = getEl('rentHistoryWaterList');
+  if (waterList) {
+    if (waterHistory.length === 0) {
+      setHTML('rentHistoryWaterList', '<tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
     } else {
-      const sortedHistory = [...rentGoalData.history].sort((a, b) => new Date(b.date) - new Date(a.date));
-      const rows = sortedHistory.map(entry => `
+      const rows = waterHistory.map(entry => `
         <tr>
           <td>${formatDate(entry.date)}</td>
-          <td class="text-success fw-bold">+${formatNumber(entry.amount)} บาท</td>
-          <td>${entry.note || '-'}</td>
+          <td class="text-success fw-bold">+${formatNumber(entry.amount)}</td>
           <td class="text-end">
             <button class="btn btn-sm btn-outline-danger" onclick="deleteRentEntry(${entry.id})">ลบ</button>
           </td>
         </tr>
       `).join('');
-      setHTML('rentHistoryList', rows);
+      setHTML('rentHistoryWaterList', rows);
+    }
+  }
+  
+  const shrimpList = getEl('rentHistoryShrimpList');
+  if (shrimpList) {
+    if (shrimpHistory.length === 0) {
+      setHTML('rentHistoryShrimpList', '<tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
+    } else {
+      const rows = shrimpHistory.map(entry => `
+        <tr>
+          <td>${formatDate(entry.date)}</td>
+          <td class="text-success fw-bold">+${formatNumber(entry.amount)}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteRentEntry(${entry.id})">ลบ</button>
+          </td>
+        </tr>
+      `).join('');
+      setHTML('rentHistoryShrimpList', rows);
+    }
+  }
+  
+  const otherList = getEl('rentHistoryOtherList');
+  if (otherList) {
+    if (otherHistory.length === 0) {
+      setHTML('rentHistoryOtherList', '<tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
+    } else {
+      const rows = otherHistory.map(entry => `
+        <tr>
+          <td>${formatDate(entry.date)}</td>
+          <td class="text-success fw-bold">+${formatNumber(entry.amount)}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteRentEntry(${entry.id})">ลบ</button>
+          </td>
+        </tr>
+      `).join('');
+      setHTML('rentHistoryOtherList', rows);
     }
   }
 }
