@@ -7,7 +7,7 @@ let accounts = {
   shrimp: { balance: 0, capital: 0, profit: 0, transactions: [], version: 2 }
 };
 let rentGoalData = {
-  goal: 0,
+  goal: 10000,
   saved: 0,
   history: []
 };
