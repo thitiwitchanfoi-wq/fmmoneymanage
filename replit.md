@@ -52,7 +52,9 @@
 - Features: No-cache headers for real-time updates
 
 ## Recent Changes
+- 2025-11-19: เพิ่มปฏิทินรายเดือนในหน้าค่าที่ แสดงวันที่ทั้งหมด, ไฮไลท์วันที่ผ่านมา, วันนี้, และคำนวณวันที่เหลือ
 - 2025-11-19: แยกประวัติการเพิ่มเงินในหน้าค่าที่เป็น 3 กล่อง (จากบัญชีน้ำ, กุ้ง, เหตุอื่น/ไม่ระบุ)
+- 2025-11-19: ตั้งค่าเป้าหมายเริ่มต้นเป็น 10,000 บาท
 - 2025-11-18: Extracted files from HtmlTestFile.zip
 - 2025-11-18: Updated web server to use server.py with no-cache headers
 - 2025-11-18: Reorganized project structure

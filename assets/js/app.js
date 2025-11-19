@@ -2504,6 +2504,8 @@ function renderRentGoalPage() {
     progressBar.style.width = percent + '%';
   }
   
+  renderCalendar();
+  
   const sortedHistory = [...rentGoalData.history].sort((a, b) => new Date(b.date) - new Date(a.date));
   
   const waterHistory = sortedHistory.filter(entry => {
@@ -2594,4 +2596,68 @@ function sendProfitToRentGoal(amount, accountType) {
   }, 300);
   
   showFloatingNotification(`ส่งข้อมูล ${formatNumber(amount)} บาท ไปหน้าค่าที่แล้ว กรุณากดบันทึก`, 'info');
+}
+
+function renderCalendar() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+  
+  const monthNames = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 
+                      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  
+  setText('calendarCurrentMonth', `${monthNames[month]} ${year + 543}`);
+  setText('calendarToday', `${today} ${monthNames[month]} ${year + 543}`);
+  
+  const daysPassed = today - 1;
+  const daysRemaining = daysInMonth - today;
+  
+  setText('daysPassed', daysPassed);
+  setText('daysRemaining', daysRemaining);
+  
+  const calendarBody = getEl('calendarBody');
+  if (!calendarBody) return;
+  
+  let html = '';
+  let day = 1;
+  
+  for (let week = 0; week < 6; week++) {
+    html += '<tr>';
+    
+    for (let weekday = 0; weekday < 7; weekday++) {
+      if ((week === 0 && weekday < firstDay) || day > daysInMonth) {
+        html += '<td class="text-muted" style="background-color: #f8f9fa;">-</td>';
+      } else {
+        let cellClass = '';
+        let bgColor = '';
+        let textColor = 'text-dark';
+        
+        if (day === today) {
+          cellClass = 'fw-bold';
+          bgColor = '#0d6efd';
+          textColor = 'text-white';
+        } else if (day < today) {
+          bgColor = '#198754';
+          textColor = 'text-white';
+        } else {
+          bgColor = '#e9ecef';
+        }
+        
+        html += `<td class="${cellClass} ${textColor}" style="background-color: ${bgColor}; padding: 8px;">${day}</td>`;
+        day++;
+      }
+    }
+    
+    html += '</tr>';
+    
+    if (day > daysInMonth) {
+      break;
+    }
+  }
+  
+  setHTML('calendarBody', html);
 }
