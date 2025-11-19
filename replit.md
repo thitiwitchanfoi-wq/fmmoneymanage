@@ -1,21 +1,57 @@
-# Hello HTML Project
+# ระบบการขาย FM MONEY MANAGEMENT
 
-## ภาพรวม
-โปรเจกต์นี้เป็นหน้าเว็บ HTML เดียวที่แสดงข้อความ "Hello" แบบสวยงาม
+## Overview
+ระบบการจัดการบัญชีและการขายสำหรับ FM Money Management ที่มีระบบบัญชีน้ำ บัญชีกุ้ง เครื่องคิดเลข และการคำนวณค่าเช่าที่
 
-## โครงสร้างโปรเจกต์
-- `index.html` - ไฟล์ HTML หลักที่มี CSS ในตัว
+## Current State
+- **Status**: Fully functional
+- **Date Updated**: November 18, 2025
+- **Technology**: HTML, CSS, JavaScript, Python
+- **Server**: Python custom HTTP server with no-cache headers on port 5000
 
-## คุณสมบัติ
-- ✅ ไฟล์ HTML เดียวที่สมบูรณ์
-- ✅ แสดงข้อความ Hello พร้อมแอนิเมชั่น
-- ✅ รองรับการแสดงผลบนทุกอุปกรณ์ (Responsive)
-- ✅ ดีไซน์สวยงามด้วย CSS3
-- ✅ พื้นหลังแบบ gradient
-- ✅ เอฟเฟกต์แอนิเมชั่น
+## Features
+- **บัญชีน้ำ (Water Account)**: ระบบจัดการบัญชีน้ำ
+- **บัญชีกุ้ง (Shrimp Account)**: ระบบจัดการบัญชีกุ้ง
+- **เครื่องคิดเลข (Calculator)**: เครื่องคำนวณในระบบ
+- **ค่าที่ (Rent Goal)**: ระบบคำนวณค่าเช่าที่
+- **Dark Mode**: รองรับโหมดมืด
+- **ระบบจัดการหมวดหมู่**: จัดการหมวดหมู่สินค้า/บริการ
 
-## การใช้งาน
-เปิดไฟล์ `index.html` ในเบราว์เซอร์เพื่อดูผลลัพธ์
+## Project Structure
+```
+.
+├── index.html              # หน้าเว็บหลัก
+├── server.py              # Python web server with no-cache
+├── main.py                # Main Python file
+├── assets/                # ไฟล์ทรัพยากร
+│   ├── css/
+│   │   └── custom.css     # CSS styles
+│   ├── js/
+│   │   └── app.js         # JavaScript application logic
+│   └── images/
+│       └── favicon.png    # Favicon
+├── attached_assets/       # รูปภาพที่แนบมา
+│   ├── IMG_3538_1763445242826.png
+│   ├── IMG_3539_1763448326499.png
+│   ├── IMG_3542_1763450055666.png
+│   └── IMG_3549_1763459816395.png
+├── favicon.ico            # Website icon
+├── favicon.jpg            # Website icon (JPG)
+├── favicon.png            # Website icon (PNG)
+├── pyproject.toml         # Python project configuration
+├── uv.lock                # UV lock file
+└── replit.md              # This file
+```
 
-## วันที่สร้าง
-19 พฤศจิกายน 2025
+## How It Works
+ระบบทำงานบน Python HTTP server ที่ปิดการใช้ cache เพื่อให้แสดงผลข้อมูลแบบ real-time และมี frontend ที่ใช้ Bootstrap 5 และ JavaScript สำหรับ UI/UX
+
+## Running the Application
+- Web server: `python server.py`
+- Port: 5000
+- Features: No-cache headers for real-time updates
+
+## Recent Changes
+- 2025-11-18: Extracted files from HtmlTestFile.zip
+- 2025-11-18: Updated web server to use server.py with no-cache headers
+- 2025-11-18: Reorganized project structure
