@@ -709,17 +709,29 @@
                   <div class="alert alert-info mb-2">
                     <strong>วันที่ปัจจุบัน:</strong> <span id="calendarToday"></span>
                   </div>
-                  <div class="d-flex justify-content-around">
-                    <div>
+                  <div class="row mb-3">
+                    <div class="col-4">
                       <small class="text-muted">วันที่ผ่านมา</small>
                       <h5 class="text-success mb-0" id="daysPassed">0</h5>
                       <small>วัน</small>
                     </div>
-                    <div>
+                    <div class="col-4">
+                      <small class="text-muted">เป้าต่อวัน</small>
+                      <h5 class="text-primary mb-0" id="dailyGoal">0</h5>
+                      <small>บาท</small>
+                    </div>
+                    <div class="col-4">
                       <small class="text-muted">เหลืออีก</small>
                       <h5 class="text-danger mb-0" id="daysRemaining">0</h5>
                       <small>วัน</small>
                     </div>
+                  </div>
+                  <div class="alert mb-2" id="todayStatus" style="display:none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><strong>สถานะวันนี้:</strong> <span id="todayStatusText"></span></span>
+                      <span id="todayStatusIcon"></span>
+                    </div>
+                    <small>เก็บได้: <strong id="todayAmount">0</strong> บาท</small>
                   </div>
                 </div>
                 <div class="table-responsive">
@@ -784,7 +796,7 @@
                         </thead>
                         <tbody id="rentHistoryWaterList">
                           <tr>
-                            <td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td>
+                            <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
                           </tr>
                         </tbody>
                       </table>
@@ -810,7 +822,7 @@
                         </thead>
                         <tbody id="rentHistoryShrimpList">
                           <tr>
-                            <td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td>
+                            <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
                           </tr>
                         </tbody>
                       </table>
@@ -836,7 +848,7 @@
                         </thead>
                         <tbody id="rentHistoryOtherList">
                           <tr>
-                            <td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td>
+                            <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
                           </tr>
                         </tbody>
                       </table>
@@ -985,7 +997,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/app.js?v=20251119"></script>
+<script src="assets/js/app.js?v=20251119b"></script>
 
 </body>
 </html>

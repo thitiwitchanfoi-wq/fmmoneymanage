@@ -2505,6 +2505,7 @@ function renderRentGoalPage() {
   }
   
   renderCalendar();
+  checkTodayGoal();
   
   const sortedHistory = [...rentGoalData.history].sort((a, b) => new Date(b.date) - new Date(a.date));
   
@@ -2526,13 +2527,14 @@ function renderRentGoalPage() {
   const waterList = getEl('rentHistoryWaterList');
   if (waterList) {
     if (waterHistory.length === 0) {
-      setHTML('rentHistoryWaterList', '<tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
+      setHTML('rentHistoryWaterList', '<tr><td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
     } else {
       const rows = waterHistory.map(entry => `
         <tr>
           <td>${formatDate(entry.date)}</td>
           <td class="text-success fw-bold">+${formatNumber(entry.amount)}</td>
           <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="editRentEntry(${entry.id})">แก้ไข</button>
             <button class="btn btn-sm btn-outline-danger" onclick="deleteRentEntry(${entry.id})">ลบ</button>
           </td>
         </tr>
@@ -2544,13 +2546,14 @@ function renderRentGoalPage() {
   const shrimpList = getEl('rentHistoryShrimpList');
   if (shrimpList) {
     if (shrimpHistory.length === 0) {
-      setHTML('rentHistoryShrimpList', '<tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
+      setHTML('rentHistoryShrimpList', '<tr><td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
     } else {
       const rows = shrimpHistory.map(entry => `
         <tr>
           <td>${formatDate(entry.date)}</td>
           <td class="text-success fw-bold">+${formatNumber(entry.amount)}</td>
           <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="editRentEntry(${entry.id})">แก้ไข</button>
             <button class="btn btn-sm btn-outline-danger" onclick="deleteRentEntry(${entry.id})">ลบ</button>
           </td>
         </tr>
@@ -2562,13 +2565,14 @@ function renderRentGoalPage() {
   const otherList = getEl('rentHistoryOtherList');
   if (otherList) {
     if (otherHistory.length === 0) {
-      setHTML('rentHistoryOtherList', '<tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
+      setHTML('rentHistoryOtherList', '<tr><td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td></tr>');
     } else {
       const rows = otherHistory.map(entry => `
         <tr>
           <td>${formatDate(entry.date)}</td>
           <td class="text-success fw-bold">+${formatNumber(entry.amount)}</td>
           <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="editRentEntry(${entry.id})">แก้ไข</button>
             <button class="btn btn-sm btn-outline-danger" onclick="deleteRentEntry(${entry.id})">ลบ</button>
           </td>
         </tr>
@@ -2619,6 +2623,10 @@ function renderCalendar() {
   setText('daysPassed', daysPassed);
   setText('daysRemaining', daysRemaining);
   
+  const remaining = Math.max(0, rentGoalData.goal - rentGoalData.saved);
+  const dailyGoal = daysRemaining > 0 ? remaining / daysRemaining : 0;
+  setText('dailyGoal', formatNumber(dailyGoal));
+  
   const calendarBody = getEl('calendarBody');
   if (!calendarBody) return;
   
@@ -2660,4 +2668,71 @@ function renderCalendar() {
   }
   
   setHTML('calendarBody', html);
+}
+
+function checkTodayGoal() {
+  const now = new Date();
+  const today = now.toISOString().split('T')[0];
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysRemaining = daysInMonth - now.getDate();
+  
+  const remaining = Math.max(0, rentGoalData.goal - rentGoalData.saved);
+  const dailyGoal = daysRemaining > 0 ? remaining / daysRemaining : 0;
+  
+  const todayEntries = rentGoalData.history.filter(entry => entry.date === today);
+  const todayAmount = todayEntries.reduce((sum, entry) => sum + entry.amount, 0);
+  
+  const todayStatus = getEl('todayStatus');
+  if (!todayStatus) return;
+  
+  if (todayAmount >= dailyGoal && dailyGoal > 0) {
+    todayStatus.className = 'alert alert-success mb-2';
+    setText('todayStatusText', 'เก็บครบเป้าแล้ว!');
+    setHTML('todayStatusIcon', '<span class="badge bg-success fs-5">✓</span>');
+    setText('todayAmount', formatNumber(todayAmount));
+    todayStatus.style.display = 'block';
+  } else if (todayAmount > 0) {
+    todayStatus.className = 'alert alert-warning mb-2';
+    setText('todayStatusText', `เก็บได้ ${formatNumber(todayAmount)} / ${formatNumber(dailyGoal)} บาท`);
+    setHTML('todayStatusIcon', '<span class="badge bg-warning">⏱️</span>');
+    setText('todayAmount', formatNumber(todayAmount));
+    todayStatus.style.display = 'block';
+  } else if (dailyGoal > 0) {
+    todayStatus.className = 'alert alert-info mb-2';
+    setText('todayStatusText', 'ยังไม่ได้เก็บเงินวันนี้');
+    setHTML('todayStatusIcon', '<span class="badge bg-secondary">-</span>');
+    setText('todayAmount', '0');
+    todayStatus.style.display = 'block';
+  } else {
+    todayStatus.style.display = 'none';
+  }
+}
+
+function editRentEntry(id) {
+  const entry = rentGoalData.history.find(h => h.id === id);
+  if (!entry) return;
+  
+  const newAmount = prompt(`แก้ไขจำนวนเงิน (ปัจจุบัน: ${formatNumber(entry.amount)} บาท):`, entry.amount);
+  if (newAmount === null) return;
+  
+  const amount = parseFloat(newAmount);
+  if (isNaN(amount) || amount <= 0) {
+    showFloatingNotification('กรุณาระบุจำนวนเงินที่ถูกต้อง', 'warning');
+    return;
+  }
+  
+  const newNote = prompt(`แก้ไขหมายเหตุ (ปัจจุบัน: ${entry.note}):`, entry.note);
+  if (newNote === null) return;
+  
+  const oldAmount = entry.amount;
+  entry.amount = amount;
+  entry.note = newNote;
+  
+  rentGoalData.saved = rentGoalData.saved - oldAmount + amount;
+  
+  saveRentGoal();
+  renderRentGoalPage();
+  showFloatingNotification('✓ แก้ไขรายการสำเร็จ', 'success');
 }
